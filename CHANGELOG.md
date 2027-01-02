@@ -1,0 +1,94 @@
+# Changelog
+
+## 2027-01-02
+- Pemutar musik dan Room Music: API putar diganti ke azbry `ytplay` (cari pakai judul lagu, hasil mp3). `YONZ_APIKEY` tidak dipakai lagi.
+- Perbaikan Room Music "Lagu gagal dimuat": lagu dialirkan lewat elemen audio seperti pemutar biasa, bukan diunduh penuh lalu di-decode. Alasan gagal ditampilkan.
+- Perbaikan Beranda lagu kosong.
+- Link audio disimpan di Data Cache; lagu antrean berikutnya disiapkan link-nya (bukan diunduh penuh lagi).
+- Link audio dari API disimpan 10 menit di Data Cache Vercel (dipakai bersama antar instance).
+- Room Music: tab Lagu punya Beranda (rekomendasi dan kategori), Lagu saya (sama dengan pemutar musik), tombol simpan lagu, dan tombol Tambah lagu.
+- Room Music dibuat seperti nobar: lobi room publik, nama room, chat, reaksi emoji, indikator mengetik, peserta (host, serahkan host, tutup room), antrean lagu, dan setelan "semua boleh atur lagu". Tanpa SQL baru.
+- Room Music: nama diambil dari username profil, kalau belum pasang pakai nama; email tidak ditampilkan.
+- Room Music tetap jalan saat pindah halaman; ada pegangan untuk kembali ke room.
+- Room Music (`/room`): dengar bareng dengan host, sinkron lewat AudioContext dan Supabase Realtime.
+- Tombol musik bulat diganti pegangan di pinggir layar dengan panel kecil; memudar hanya saat lagu diputar.
+- Cover yang gagal atau menggantung lebih dari 6 detik diganti dari AniList, lalu sumber lain.
+- Tombol musik bisa digeser, menempel ke pinggir, posisinya diingat, dan memudar di halaman baca.
+- Pemutar musik: "Berikutnya" diisi dari radio YouTube Music; pencarian artis jadi cadangan.
+- Pemutar musik: tab "Berikutnya" terisi otomatis dari artis yang sama, dan link lagu selanjutnya disiapkan lebih awal.
+- Pemutar musik: API putar lagu diganti ke yonz.cloud (`ytmp3`). Pencarian lagu tetap.
+- Perbaikan lagu tidak mau diputar: audio dialirkan lewat `/api/musik`, dan pesan gagal tidak lagi disamarkan jadi "tekan putar".
+
+## 2027-01-01
+- Pemutar musik sambil baca: cari, putar, sebelum/selanjutnya, ulang, acak, Lagu saya, timer tidur, kontrol dari notifikasi HP.
+- Pengaturan: saklar Scroll halus berlaku di tombol ke atas/akhir; warna bar browser tetap ikut tema; Mode kentang mematikan Cahaya cover; teks peringatan terbaca di tema Terang.
+- Pengaturan baca: auto lanjut tidak lagi loncat beberapa chapter dan berhenti saat panel dibuka; sembunyi tombol jalan saat scroll pelan; tap scroll tanpa zona menu tidak macet; latar berlaku satu halaman penuh; laci pengaturan tidak menutupi pratinjau.
+- Reader: pindah chapter tidak lagi menumpuk riwayat, jadi tombol back HP langsung keluar dari reader. Panah kembali dan "Lihat Komik" juga tidak menumpuk.
+- Foto profil bisa video MP4/WebM atau GIF bergerak, maksimal 5 MB.
+- Halaman profil lengkap (`/u/[id]` dan profil sendiri): lencana, ID, status online, statistik, tab Postingan/Komentar/Koleksi/Aktivitas/Pengikut/Mengikuti, bagikan, lapor, ganti kata sandi, statistik komunitas. Wajib jalankan `supabase/profil.sql` setelah `sosial.sql`.
+- Profil: bisukan, blokir (disaring di server), berhenti ikuti, waktu baca, bergabung, umur akun. Jalankan ulang `supabase/profil.sql`.
+- Kartu profil baru (bio, statistik, follow, mention, halaman `/u/[id]`). Wajib jalankan `supabase/sosial.sql`.
+- Unduhan jadi satu tampilan dengan tab Koleksi (cari, urutan, ruang kosong); Riwayat mendapat kartu sinkron dan tampilan kisi.
+- Bookmark dari halaman detail memunculkan pilihan grup; isi grup dibuka di panel bawah; tampilan daftar jadi bawaan dengan status baca.
+- Tab Riwayat baru (cari, urutan, kelompok per hari) dan bar "Mulai membaca" menempel di halaman detail.
+- Pustaka jadi "Koleksi Saya": grup bookmark, cari, sinkronisasi akun, tampilan kisi/daftar, urutan.
+- Leaderboard: podium, periode mingguan/bulanan/selamanya, posisi sendiri menempel di bawah. Wajib jalankan `supabase/leaderboard.sql`.
+- Daftar komik dan hasil filter genre/tipe diurutkan dari update paling baru (hasil pencarian tetap urut kecocokan judul).
+- Server 1: sumber pindah ke komikcast.dev (chapter terbaru di daftar dibaca dari `last_chapter`).
+- Perbaikan cover Server 10: diambil langsung dari CDN dulu (proxy jadi cadangan), ukuran 256px, User-Agent proxy untuk MangaDex tidak lagi menyamar.
+- Pilihan server pindah ke menu garis tiga; Filter tinggal genre; daftar komik per server (pilihan "Semua" dihapus). Beranda tetap gabungan.
+- Server 10: MangaDex (`src/lib/mangadex.ts`), chapter Indonesia diutamakan, Inggris sebagai cadangan. Hanya rating safe dan suggestive.
+- Server 3 (KomikStation): kartu menampilkan "x jam lalu", jam diambil dari halaman komik aslinya.
+- Halaman Unduhan menampilkan cover komik (tersimpan untuk offline).
+- Notifikasi dan push untuk chapter baru dari bookmark (`/api/cek-chapter`, perlu `CRON_SECRET`).
+- Chat: lapor pesan, sembunyi otomatis setelah 3 laporan, admin bisa membisukan, tautan dan pesan kembar ditolak.
+- Qi: waktu mulai membaca dicatat server, satu sesi aktif per akun.
+- Wajib jalankan ulang `supabase/schema.sql` lalu `supabase/komunitas.sql`.
+- Halaman `/cek` ada di menu garis tiga (khusus super admin), dengan tombol salin semua, JSON, dan isi asli.
+- Tanggal rilis berformat "January 1, 2027" sekarang ikut terbaca.
+- Halaman `/cek` (super admin): tempel link komik atau chapter untuk melihat ringkasan, JSON hasil scraper, dan HTML/JSON asli dari sumber, tanpa cache.
+- Server 1 diganti: Kiryuu (lewat Ryu) dicabut, sekarang Komikcast (`src/lib/komikcast.ts`). Bookmark/riwayat lama dari Kiryuu tidak bisa dibuka lagi.
+- SiiKomik (Server 9): detail dan daftar chapter pindah dari parsing HTML ke `/api/v1/comic`, reader membaca payload Next.js (cadangan: cara lama). Chapter bergembok tetap tidak ditampilkan.
+- Super admin bisa membuka server Blacklist (`/blacklist`): daftar, detail, dan cek halaman chapter tanpa menampilkan gambarnya. Izin dicek di server (`src/lib/superAdmin.ts`).
+- Kartu yang belum selesai dicek disusul dari perangkat pembaca (`src/lib/cekSusulan.ts`): sampul muncul kalau lolos, kartu hilang kalau diblokir.
+- Perbaikan: sampul tidak lagi tampil sebelum judulnya lolos cek 18+. Hasil cek disimpan (`src/lib/vonis.ts`, ikut D1 kalau diset); yang belum selesai dicek tampil buram polos.
+- Server "Blacklist" bergembok di pilihan server `/komik`: judul 18+ masuk ke sana dan tidak dikirim ke daftar publik. Kartu yang baru ketahuan 18+ saat dibuka diburamkan di perangkat itu (`TautanKomik.tsx`).
+- Blacklist: manual di `src/lib/blacklist.ts`, otomatis di server dan di perangkat pembaca (`blacklistClient.ts`). Judul loli/shota tetap tidak ditampilkan.
+- Filter lebih cepat: detail hanya ditunggu kalau chapter/waktu kosong (maksimal 2,5 detik), cek 18+ Ryu/MGKomik di belakang layar.
+- Halaman detail/reader menampilkan "Komik tidak tersedia", bukan "gagal dimuat", untuk judul diblokir atau tidak ditemukan.
+- Perbaikan Server 7: daftar memakai `offset`/`limit` dan chapter memakai `cursor` (sebelumnya `page`/`page_size` diabaikan API). Halaman detail punya tampilan memuat; error "Muat lainnya" tampil di dekat tombol.
+- Backup JSON diganti Backup akun (`/backup`): verifikasi email, simpan/pulihkan lewat tabel `user_library`. Wajib jalankan `supabase/user_library.sql`.
+- Cache D1 opsional untuk beranda, terbaru, project, daftar, genre, dan detail (`src/lib/d1cache.ts`, `cloudflare/`). Detail lama langsung tampil sampai 7 hari; cron menyiapkan detail komik di beranda.
+- Perbaikan: waktu rilis chapter Siikomik tidak lagi menempel dengan nomor chapter.
+- Judul yang hanya beda satu kata di awal/akhir dengan chapter berdekatan digabung jadi satu kartu.
+- Sumber baru `siikomik` (Server 9) di `src/lib/siikomik.ts`: daftar, pencarian, dan genre dari `/api/v1/comic` (`hideAdult=1`), detail dan reader dari HTML. Judul dewasa/mature ditolak, chapter bergembok tidak ditampilkan sampai gemboknya dibuka.
+- Siikomik diverifikasi dengan sampel balasan API asli dan HTML tiruan; belum diuji langsung ke situs.
+- Halaman `/pengaturan` (Performa, Tampilan, Baca); laci pengaturan reader memakai pilihan yang sama.
+- Menu garis tiga di header: Project, tipe (Manga/Manhwa/Manhua), Leaderboard, Qi & Panduan, Pengaturan Akun.
+- Hapus tautan ganda: ikon chat dan menu akun di header, daftar tautan di footer, tombol cari header di `/komik`.
+- Server 8: daftar komik dan genre diurutkan dari rilis terbaru.
+- Perbaikan kartu tanpa chapter: label yang terpecah tag/komentar HTML digabung, format `Ch.`/`CH` dikenali, cadangan nomor dari slug.
+- Hasil cek tanpa chapter hanya disimpan 2 menit (sebelumnya 1 jam).
+- Kartu tanpa data chapter menampilkan "Lihat chapter".
+
+## 2026-12-31
+- Halaman baru `/project`: project gabungan (Ryu, Server 6, 7, 8), tombol "Muat lainnya" tanpa batas total.
+- Beranda: section Project Update punya tombol "Muat lainnya", dan sekarang ikut project Server 7.
+- Profil: kartu email + tombol Keluar dipindah ke bawah "Hapus Semua Data Pustaka" (kalau belum login, tombol Masuk tetap di atas).
+- Profil: kartu akun (saat login) cuma menampilkan email dan tombol Keluar.
+- Beranda: Project Update jadi section sendiri, tidak digabung lagi dengan Update Terbaru.
+- Sumber baru `mgkomik` (Server 6): daftar, pencarian, genre, detail, reader (`src/lib/mgkomik.ts`).
+- Satu judul satu kartu lintas sumber (`src/lib/dedupe.ts`): chapter tertinggi, lalu rilis paling dulu, lalu urutan sumber.
+- Pilihan server "Semua" jadi default di `/komik`.
+- Notifikasi bookmark juga dicocokkan lewat judul.
+- Dependency baru: `cheerio@1.0.0`.
+- Sumber baru `shinigami` (Server 7): beranda, terbaru, daftar komik, pencarian, genre, detail, semua chapter (`src/lib/shinigami.ts`). Chapter dibaca langsung di reader.
+- Server 7 memakai `CF_PROXY_URL` sebagai cadangan kalau request langsung gagal (`src/lib/proxy.ts`).
+- Filter 18+ diperketat di semua server (kartu, daftar, genre, detail).
+- Sumber baru `hatsu` (Server 8): daftar, pencarian, genre, detail, reader (`src/lib/hatsu.ts`).
+- Kartu selalu menampilkan chapter dan waktu (dilengkapi dari detail); status dihapus dari kartu daftar.
+- Perbaikan: waktu rilis Ryu tidak lagi hilang saat chapter ada.
+- Daftar komik, pencarian, dan genre juga mengecek detail (maksimal 8 detik per permintaan).
+- Beranda dan terbaru mengecek detail kartu Ryu/MGKomik, yang ditolak tidak ditampilkan.
+- Server 7 diverifikasi dengan respons tiruan; API asli belum dites.
+- Verifikasi: `tsc --noEmit`, `next build` (font Google dimatikan sementara, sandbox offline), tes alur dengan respons tiruan. Belum diuji ke situs asli.
